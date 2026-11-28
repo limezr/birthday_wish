@@ -6,3 +6,32 @@
 .st-key-header {
     text-decoration: overline white;
 }
+
+
+.envelope {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.envelope img {
+    width: 1000px;
+    height: auto;
+}
+
+[data-testid="stApp"] {
+    background-image: url("data:image/png;base64,{{BG_B64}}");
+    background-size: 100% 100%;
+    background-position: center;
+}
+
+
+
+.st-key-photo_on_bg img {
+    width: 900px;
+    height: auto;
+    display: block;
+    margin: 60px auto 0 auto; 
+    pointer-events: none;     
+}

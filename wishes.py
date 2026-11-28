@@ -3,6 +3,7 @@ import streamlit as st
 from pathlib import Path
 
 
+
 #функція повертає 
 def get_base64_image(image_path: str) -> str:
   with open(image_path, "rb") as f:
@@ -30,12 +31,13 @@ css_file = Path("style.css")
 load_css(css_file)
 
 
+
 if "show_bday" not in st.session_state:
   st.session_state.show_bday = False
 
 
 
-st.header("Hey, you've got a message!", key ="header")
+st.header("Hey, you've got a message!")
 if st.button("Clik here!", key ="button_1_style"):
   st.session_state.show_bday = True
 #   st.header("Are you ready???")
