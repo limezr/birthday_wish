@@ -3,8 +3,7 @@ import streamlit as st
 from pathlib import Path
 
 
-
-#функція повертає 
+ 
 def get_base64_image(image_path: str) -> str:
   with open(image_path, "rb") as f:
     return base64.b64encode(f.read()).decode()  
@@ -38,7 +37,7 @@ if "show_bday" not in st.session_state:
 
 
 st.header("Hey, you've got a message!")
-if st.button("Clik here!", key ="button_1_style"):
+if st.button("Clik here!", key ="button_1"):
   st.session_state.show_bday = True
 #   st.header("Are you ready???")
 #   st.session_state.show_bday = False
