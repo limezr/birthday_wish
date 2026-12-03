@@ -12,9 +12,12 @@ bd.apply_css(BASE_DIR / "style.css", bg_base64)
 if "show_congratulations" not in st.session_state:
   st.session_state.show_congratulations = False
 
-if st.button("Click here! (the last time I promise)", key ="button"):
+if st.button("Click here!", key ="button"):
   st.session_state.show_congratulations = True
 
 if st.session_state.show_congratulations:
-  st.image(BASE_DIR / "images" / "cake.png", width=390)
+  with st.container(key ="cake"):
+    st.image(BASE_DIR / "images" / "cake.png", width=221)
+  with st.container(key ="frame"):
+    st.image(BASE_DIR / "images" / "photo_frame.svg", width=310)
   st.balloons()
