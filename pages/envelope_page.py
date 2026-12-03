@@ -8,7 +8,7 @@ bg_base64 = bd.get_base64_image(BASE_DIR / "images" / "background.svg")
 bd.apply_css(BASE_DIR / "style.css", bg_base64)
 img_b64 = bd.get_base64_image(BASE_DIR / "images" / "envelope.svg")
 
-if st.button("Click here!", key="quizz_button"):
+if st.button("Click here!", key="button"):
   st.switch_page(st.session_state.quizz_page)
 
 st.html(

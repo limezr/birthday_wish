@@ -1,5 +1,5 @@
 
-.st-key-header {
+.message {
     margin: 0;
     width: auto;
     height: auto;
@@ -11,17 +11,17 @@
     font-size: clamp(32px, 5vw, 70px);
     font-weight: 400;
     text-align: center; 
+    text-transform: uppercase;
 }
 
 .st-key-button button {
     position: fixed;
-    top: 50%;
-    left: 50%;
+    top: 50%;        /* Відступ від верхнього краю екрана */
+    left: 50%;      /* Центруємо по горизонталі (50% ширини екрана) */
     /* Центруємо по горизонталі (-50%) і опускаємо вниз під конверт (наприклад, на 240px від центру екрана) */
-    transform: translate(-50%, 240px); 
+    transform: translate(-50%, 180px); 
     
-    width: 600px;        /* Задайте потрібну ширину кнопки замість 200% */
-    max-width: 85vw;     /* Адаптивність для менших екранів */
+    width: 480px;        /* Задайте потрібну ширину кнопки замість 200% */
     height: 111px;
     
     display: flex;
@@ -45,26 +45,26 @@
     paint-order: stroke fill;
     -webkit-text-stroke: 11px white;
     font-family: "Bernard MT Condensed", sans-serif;
-    font-size: clamp(32px, 5vw, 70px);
+    font-size: clamp(32px, 5vw, 60px);
     font-weight: 400;
     text-align: center; 
 }
 
 .envelope {
     position: fixed;
-    top: 0;
-    left: 0;
+    top: -50px;          /* Відступ від верхнього краю екрана */
+    left: 0;        
     width: 100%;
     height: 100vh;       /* Розтягує контейнер на всю висоту екрана */
     display: flex;
-    justify-content: center; /* Центрує по горизонталі */
-    align-items: center;     /* Центрує по вертикалі */
+    justify-content: center;    /* Центрує по горизонталі */
+    /* align-items: start;     Центрує по вертикалі */
     z-index: 999;
     pointer-events: none;    /* Щоб можна було клікати по елементах Streamlit навколо */
 }
 
 .envelope img {
-    width: 750px;
+    width: 650px;
     max-width: 90vw;     /* Щоб на менших екранах залишалися невеликі відступи з боків */
     height: auto;
     display: block;
@@ -73,13 +73,39 @@
 
 
 
-[data-testid="stApp"] {
+/* Прибираємо стандартні відступи */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+/* Основний фон */
+.stApp {
     background-image: url("data:image/svg+xml;base64,{{BG_B64}}");
-    background-position: center; /* Повертаємо центрування фону */
+    background-size: cover;
+    background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
     min-height: 100vh;
 }
+
+/* Прибираємо білий фон контейнерів */
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Прибираємо обмеження ширини */
+[data-testid="stMainBlockContainer"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
 
 .st-key-photo_on_bg img {
     width: 900px;

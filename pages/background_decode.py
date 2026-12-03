@@ -12,4 +12,10 @@ def apply_css(css_path: Path, bg_b64: str) -> None:
     css = css.replace("{{BG_B64}}", bg_b64)
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
+def apply_css_on_text(css_path: Path, message) -> None:
+    css = css_path.read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    st.markdown(f"<div class='message'>{message}</div>", unsafe_allow_html=True)
+
+
 

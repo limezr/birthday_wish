@@ -35,4 +35,4 @@ if st.session_state.show_quizz:
 
         submitted = st.form_submit_button("Submit")
         if submitted:
-            st.success(f"Your choices: {color}, {movie}, {music}")
+            st.switch_page(st.session_state.congratulations_page)
