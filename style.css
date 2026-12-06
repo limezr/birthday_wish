@@ -66,12 +66,13 @@ html, body {
 
 .st-key-button button{
     position: fixed;
-    top: 50%;        /* Відступ від верхнього краю екрана */
-    left: 50%;      /* Центруємо по горизонталі (50% ширини екрана) */
-    /* Центруємо по горизонталі (-50%) і опускаємо вниз під конверт (наприклад, на 240px від центру екрана) */
-    transform: translate(-50%, 180px); 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    width: auto;
+    z-index: 2;
      
-    width: 480px;        /* Задайте потрібну ширину кнопки замість 200% */
+    width: 480px;       
     height: 111px;
     
     display: flex;
@@ -83,7 +84,6 @@ html, body {
     box-sizing: border-box;
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
     border: 8px solid rgba(56, 61, 63, 0.698);
-    z-index: 1000;       /* Вище за конверт (999), щоб кнопка завжди була клікабельною */
     animation: button-rotate 0.4s ease-in-out infinite alternate; /* Використовуємо анімацію при наведенні */
 }
 
@@ -125,6 +125,7 @@ html, body {
     }
 }
 
+
 .envelope {
     position: fixed;
     top: -50px;          /* Відступ від верхнього краю екрана */
@@ -137,33 +138,111 @@ html, body {
     z-index: 999;
     pointer-events: none;    /* Щоб можна було клікати по елементах Streamlit навколо */
 }
-
 .envelope img {
     width: 650px;
     max-width: 90vw;     /* Щоб на менших екранах залишалися невеликі відступи з боків */
     height: auto;
     display: block;
     pointer-events: auto; /* Повертає клікабельність самій картинці (якщо вона є кнопкою/посиланням) */
+
 }
 
-/* .st-key-frame img {
-   position: relative;
+.envelope :hover {
+    animation: img-hover 0.3s ease forwards;
+}
+
+@keyframes img-hover {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1); /* Збільшуємо картинку на 10% при наведенні */
+    }
+}
+
+.st-key-frame img, .friends_photo {
+    position: fixed;
+    top: 5%;
+    left: 30%;
+    transform: translate(50%, 0%);
+    z-index: 6; 
     margin-left: auto;
-    width: fit-content;
-    z-index: 2;    
+}
+
+.friends_photo {
+    width: 162px;
+    height: 214px;
+    aspect-ratio: 162 / 214;
+    overflow: hidden;
+}
+
+.friends_photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .st-key-cake img {
-    position: relative;
-    z-index: 2; 
-} */
+    position: fixed;
+    top:20%;
+    left:10%;
+    transform: translate(-35%, 40%);
+    z-index: 6; 
+} 
 
+/* Центруємо саме зображення */
+.st-key-cat [data-testid="stImage"] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    width: auto;
+    z-index: 2;
+}
 
-
-.st-key-photo_on_bg img {
-    width: 900px;
-    height: auto;
+/* Зображення */
+.st-key-cat [data-testid="stImage"] img {
     display: block;
-    margin: 60px auto 0 auto; 
-    pointer-events: none;     
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.st-key-submit_button button {
+    display: flex;
+    justify-content: center;
+    width: 120px;       
+    height: 50px;
+    
+    border-radius: 15px;
+    background: #D0E5F9;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    border: 5px solid rgba(56, 61, 63, 0.698); 
+}
+
+.st-key-submit_button button p {
+    margin: 0;
+    width: auto;
+    height: auto;
+    line-height: 1;
+    color: #383D3F;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 7px white;
+    font-family: "Bernard MT Condensed", sans-serif;
+    font-size: clamp(10px, 5vw, 20px);
+    font-weight: 400;
+    text-align: center; 
+}
+
+
+div[data-testid="stForm"] {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 10px solid #6b7275;
+    border-radius: 18px;
+    padding: 28px 32px;
+    max-width: 720px;
+    margin: 20px auto;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
 }
