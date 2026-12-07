@@ -1,16 +1,25 @@
+import base64
 from pathlib import Path
 import streamlit as st
-import background_decode as bd
 
+def get_base64_image(image_path: Path) -> str:
+    path = Path(image_path)
+    return base64.b64encode(path.read_bytes()).decode("utf-8")
+
+
+def apply_css(css_path: Path, bg_b64: str) -> None:
+    css = css_path.read_text(encoding="utf-8")
+    css = css.replace("{{BG_B64}}", bg_b64)
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-bg_base64 = bd.get_base64_image(BASE_DIR / "images" / "background.svg")
-bd.apply_css(BASE_DIR / "style.css", bg_base64)
-img_b64 = bd.get_base64_image(BASE_DIR / "images" / "envelope.svg")
+bg_base64 = get_base64_image(BASE_DIR / "images" / "background.svg")
+apply_css(BASE_DIR / "style.css", bg_base64)
+img_b64 = get_base64_image(BASE_DIR / "images" / "envelope.svg")
 
 if st.button("Click here!", key="button"):
-    pass
-#   st.switch_page(st.session_state.quizz_page)
+    st.switch_page("pages/quizz.py")
 
 st.html(
     f"""

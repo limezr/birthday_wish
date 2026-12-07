@@ -70,7 +70,7 @@ html, body {
     left: 50%;
     transform: translate(-50%, -40%);
     width: auto;
-    z-index: 2;
+    z-index: 1000;
      
     width: 480px;       
     height: 111px;

@@ -1,12 +1,22 @@
+import base64
 import streamlit as st
 from pathlib import Path
-import background_decode as bd
+
+def get_base64_image(image_path: Path) -> str:
+    path = Path(image_path)
+    return base64.b64encode(path.read_bytes()).decode("utf-8")
+
+
+def apply_css(css_path: Path, bg_b64: str) -> None:
+    css = css_path.read_text(encoding="utf-8")
+    css = css.replace("{{BG_B64}}", bg_b64)
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 BASE_DIR = Path(__file__).parent.parent #визначення локальної папки
 
 
-bg_base64 = bd.get_base64_image(BASE_DIR / "images" / "background.svg")
-bd.apply_css(BASE_DIR / "style.css", bg_base64)
+bg_base64 = get_base64_image(BASE_DIR / "images" / "background.svg")
+apply_css(BASE_DIR / "style.css", bg_base64)
 
 
 def hide_button():
@@ -26,3 +36,4 @@ else:
   with st.container(key ="frame"):
     st.image(BASE_DIR / "images" / "photo_frame.svg", width=700)
   st.balloons()
+
