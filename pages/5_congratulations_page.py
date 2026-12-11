@@ -1,6 +1,7 @@
 import base64
-from pathlib import Path
 import streamlit as st
+import time
+from pathlib import Path
 
 def get_base64_image(image_path: Path) -> str:
     path = Path(image_path)
@@ -11,20 +12,23 @@ def apply_css(css_path: Path, bg_b64: str) -> None:
     css = css_path.read_text(encoding="utf-8")
     css = css.replace("{{BG_B64}}", bg_b64)
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
-    
-BASE_DIR = Path(__file__).resolve().parent.parent
+
+BASE_DIR = Path(__file__).parent.parent #визначення локальної папки
+
 
 bg_base64 = get_base64_image(BASE_DIR / "images" / "background.svg")
 apply_css(BASE_DIR / "style.css", bg_base64)
-img_b64 = get_base64_image(BASE_DIR / "images" / "envelope.svg")
 
-if st.button("Click here!", key="button"):
-    st.switch_page("pages/quizz.py")
+time.sleep(0.5)
 
-st.html(
-    f"""
-    <div class="envelope">
-        <img src="data:image/svg+xml;base64,{img_b64}" alt="Envelope" />
-    </div>
-    """
-)
+with st.container(key="cake"):
+  st.image(BASE_DIR / "images" / "small_envelope.svg", width=450)
+
+with st.container(key="frame"):
+  st.image(BASE_DIR / "images" / "photo_frame.svg", width=700)
+
+with st.container(key="back"):
+  st.image(BASE_DIR / "images" / "back.svg", width=700)
+
+  st.balloons()
+

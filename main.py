@@ -1,21 +1,18 @@
 import streamlit as st
 
+wishes_page = st.Page("pages/1_wishes.py", title="Wishes")
+gallery_page = st.Page("pages/2_gallery_page.py", title="Gallery")
 envelope_page = st.Page(
-    "pages/envelope_page.py",
+    "pages/3_envelope_page.py",
     title="Envelope",
     default=True
 )
 
-quizz_page = st.Page("pages/quizz.py", title="Quiz")
-wishes_page = st.Page("pages/wishes.py", title="Wishes")
-congratulations_page = st.Page(
-    "pages/congratulations.py",
-    title="Congratulations"
-)
+quizz_page = st.Page("pages/4_quizz.py", title="Quiz")
+congratulations_page = st.Page("pages/5_congratulations_page.py", title="Congratulations")
 
 pg = st.navigation(
-    [envelope_page, quizz_page, wishes_page, congratulations_page],
-    position="hidden"
-)
+[wishes_page, gallery_page, envelope_page, quizz_page, congratulations_page], #position="hidden"
+ )
 
 pg.run()
