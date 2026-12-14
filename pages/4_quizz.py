@@ -3,6 +3,8 @@ import streamlit as st
 from pathlib import Path
 import time
 
+
+
 def get_base64_image(image_path: Path) -> str:
     path = Path(image_path)
     return base64.b64encode(path.read_bytes()).decode("utf-8")
@@ -21,9 +23,9 @@ apply_css(BASE_DIR / "style.css", bg_base64)
 
 questions = {
     "who knows the other better": [
-        "Я",
-        "Ти",
-        "Ми вже читаємо думки"
+        "Вікторія",
+        "Вікторія читає твої думки",
+        "Є інший варіант???"
     ],
 
 
@@ -53,9 +55,7 @@ questions = {
     ],
 
     "best present for me": [
-        "Ти",
-        "Марія Моргун",
-        "ти"
+        "Ти"
     ],
 
     "ready": [
@@ -66,8 +66,8 @@ questions = {
 
     "one more question": [
         "😔",
-        "йди звідси",
-        "ДЕ МІЙ ПОДАРУНОК?"
+        "🤪",
+        "😒"
     ]
 
 }
@@ -134,8 +134,8 @@ else:
                 present = st.radio("present", questions["best present for me"], label_visibility="collapsed")
 
             with col2:
-                st.markdown("<div class='q-title'>Готова отримати подарунок?</div>", unsafe_allow_html=True)
-                ready = st.radio("ready", questions["ready"], label_visibility="collapsed")
+                st.markdown("<div class='q-title'>Хто постійно запізнюється?</div>", unsafe_allow_html=True)
+                late = st.radio("late", questions["who is always late"], label_visibility="collapsed")
 
                 st.divider()
 
@@ -143,7 +143,7 @@ else:
                 one_more = st.radio("one_more", questions["one more question"], label_visibility="collapsed")
 
             with col3:
-                st.markdown("<div class='q-title'>Хто краще знає іншу?</div>", unsafe_allow_html=True)
+                st.markdown("<div class='q-title'>Хто краще знає тебе?</div>", unsafe_allow_html=True)
                 knows_better = st.radio("knows_better", questions["who knows the other better"], label_visibility="collapsed")
 
                 st.divider()
@@ -157,8 +157,9 @@ else:
 
                 st.divider()
 
-                st.markdown("<div class='q-title'>Хто постійно запізнюється?</div>", unsafe_allow_html=True)
-                late = st.radio("late", questions["who is always late"], label_visibility="collapsed")
+                st.markdown("<div class='q-title'>Готова отримати подарунок?</div>", unsafe_allow_html=True)
+                ready = st.radio("ready", questions["ready"], label_visibility="collapsed")
+                
 
             # Кнопка всередині форми
             submitted = st.form_submit_button("Submit", key="submit_button")
