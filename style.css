@@ -31,6 +31,23 @@ html, body {
     padding-right: 30px;
 }
 
+/* ПЛАВНИЙ ПЕРЕХІД МІЖ СТОРІНКАМИ */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stMainBlockContainer {
+    animation: pageEnter 0.45s ease-out;
+}
+
 
 /*СТИЛІ ДЛЯ WISHES.PY*/
 
@@ -69,9 +86,9 @@ html, body {
 
 .st-key-button button{
     position: fixed;
-    top: 50%;
+    top: 48%;
     left: 50%;
-    transform: translate(-50%, -40%);
+    transform: translate(-50%, -50%);
     width: auto;
     z-index: 1001;
      
@@ -109,6 +126,7 @@ html, body {
     background: #B0D4F9; /* Змінюємо колір фону при наведенні */
     animation: button-hover 0.3s forwards; /* Використовуємо анімацію при наведенні */
 }
+
 @keyframes button-hover {
     from {
         transform: translate(-50%, 180px) scale(1);
@@ -184,18 +202,14 @@ html, body {
     pointer-events: auto; 
 }
 
-
-
+/* СТИЛЬ ДЛЯ CONGRATULATIONS_PAGE.PY */
 .st-key-cake [data-testid="stImage"] {
     position: fixed;
-    top:20%;
-    left:10%;
+    top: 45%;
+    left: 9%;
     transform: translate(-35%, 40%);
     z-index: 6; 
 } 
-
-
-
 
 /* Центруємо саме зображення */
 .st-key-cat [data-testid="stImage"] {
@@ -231,19 +245,77 @@ html, body {
 
 
 .st-key-frame [data-testid="stImage"] {
-    position: fixed;
-    top: 50%;
-    left: 80%;
-    transform: translate(-50%, -50%);
-    width: auto;
+    position: fixed; 
+    top: 55%;
+    right: -40px;
+    left: auto;
+    transform: translateY(-50%);
+    width: fit-content;
+    margin: 0 !important;
     z-index: 2;
 }
 
 .st-key-frame [data-testid="stImage"] img {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 !important;
 }
+
+
+.st-key-cngr_button button {
+    position: fixed;
+    top: 75%;
+    left: 72.5%;
+    width: 250px;
+    height: 65px;
+    margin: 0 !important;
+    z-index: 2;
+    border-radius: 15px;
+    background: #D0E5F9;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    border: 5px solid rgba(56, 61, 63, 0.698);
+    animation: cngr_butt 0.6s ease-in-out infinite alternate;
+}
+
+.st-key-cngr_button button:hover {
+    background: #B0D4F9; /* Змінюємо колір фону при наведенні */
+    animation: cngr_button-hover 0.3s forwards; /* Використовуємо анімацію при наведенні */
+}
+
+@keyframes cngr_butt {
+    from {
+        transform: scale(1); 
+    }
+    to {
+        transform: scale(1.1); 
+    }
+}
+
+@keyframes cngr_button-hover {
+    from {
+        transform: scale(1); 
+    }
+    to {
+        transform: scale(1.3); 
+    }
+    
+}
+
+.st-key-cngr_button button p {
+    margin: 0;
+    width: auto;
+    height: auto;
+    line-height: 1;
+    color: #383D3F;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 7px white;
+    font-family: "Bernard MT Condensed", sans-serif;
+    font-size: clamp(10px, 7vw, 30px);
+    font-weight: 400;
+    text-align: center;
+}
+
+
 
 .st-key-submit_button button {
     display: flex;
@@ -305,57 +377,63 @@ div[data-testid="stForm"] {
     margin-right: auto;
 }
 
-.loading-container {
-    width: 400px;
-    height: 8px;
-    background-color: #E3F0FC;
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 30px auto;
-}
-
-.loading-line {
-    width: 0%;
-    height: 100%;
-    background-color: #457B9D;
-    border-radius: 10px;
-    animation: loading 4s ease forwards;
-}
-
-@keyframes loading {
-    from {
-        width: 0%;
-    }
-
-    to {
-        width: 100%;
-    }
-}
-
-/* Розташування progress bar */
+/* Контейнер progress bar */
 [data-testid="stProgress"] {
-    width: 500px;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -65%);
-    margin: 0;
+    position: fixed !important;
+    bottom: 150px !important;
+    left: 50% !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+
+    width: 40% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    z-index: 9999 !important;
 }
 
 /* Уся лінія */
 [data-testid="stProgress"] [role="progressbar"] {
-    height: 25px;
-    background-color: #D0E5F9;
+    height: 50px;
+    background-color: #E9F4FF;
     border-radius: 20px;
     overflow: hidden;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    border: 8px solid rgba(56, 61, 63, 0.698);
 }
 
 /* Заповнена частина */
 [data-testid="stProgress"] [role="progressbar"] > div {
     height: 100%;
-    background-color: #457B9D;
     border-radius: 20px;
 }
+
+[data-testid="stProgress"] [role="progressbar"] > div > div {
+    background-color: #7795CA;
+}
+
+/* Відсотковий відлік */
+.loading-percent {
+    position: fixed !important;
+    bottom: 110px !important;
+    top: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    line-height: 1;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 7px white;
+    font-family: "Bernard MT Condensed", sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: #383D3F;
+
+    z-index: 9999 !important;
+}
+
+
 
 .q-title {
     min-height: 44px; /* Підлаштуйте під 2 рядки тексту */
@@ -368,22 +446,53 @@ div[data-testid="stForm"] {
     margin-bottom: 6px;
 }
 
+
 .st-key-friend_photos [data-testid="stImage"] {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 0;
+    left: 95px;
+    width: 100vw;
+    height: 100vh;
     z-index: 2;
+    pointer-events: none;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    margin: 0;
+    padding: 0;
 }
 
-/* Саме фото — 80% від розміру фону/екрана */
 .st-key-friend_photos [data-testid="stImage"] img {
-    width: 180vw;
-    height: 180vh;
-    /* width: auto;
-    height: auto; */
+    width: 100vw;
+    height: 100vh;
+
+    max-width: none;
+    max-height: none;
     object-fit: contain;
 }
+
+.st-key-brthd_text [data-testid="stImage"] {
+    position: fixed;
+    top: 75%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 800px;
+    height: auto;
+
+    z-index: 2;
+    pointer-events: none;
+    margin: 0;
+    padding: 0;
+}
+
+.st-key-brthd_text [data-testid="stImage"] img {
+    width: 800px;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+}
+

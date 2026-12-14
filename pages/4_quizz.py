@@ -17,7 +17,7 @@ BASE_DIR = Path(__file__).parent.parent
 
 bg_base64 = get_base64_image(BASE_DIR / "images" / "background.svg")
 apply_css(BASE_DIR / "style.css", bg_base64)
-# img_b64 = get_base64_image(BASE_DIR / "images" / "cat.png")
+
 
 questions = {
     "love": [
@@ -104,14 +104,19 @@ if st.session_state.show_quizz:
 
 elif st.session_state.submitted:
     progress_bar = st.progress(0)
+    percentage = st.empty()
 
     for i in range(101):
         progress_bar.progress(i)
-        time.sleep(0.04)
+        percentage.markdown(
+            f'<div class="loading-percent">{i}%</div>',
+            unsafe_allow_html=True
+        )
+        time.sleep(0.1)
 
     progress_bar.progress(100)
     time.sleep(0.2)
-    st.switch_page("pages/5_congratulations_page.py")
+    st.switch_page("pages/5_gallery_page.py")
     
 else:
     quiz_placeholder = st.empty()

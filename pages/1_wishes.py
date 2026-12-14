@@ -29,7 +29,7 @@ st.markdown("""
 
 if st.button("Click here!", key ="button"):
   st.session_state.show_bday = True
-  st.switch_page("pages/3_envelope_page.py")
+  st.switch_page("pages/2_envelope_page.py")
   
 
     

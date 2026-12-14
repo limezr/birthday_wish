@@ -16,21 +16,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 bg_base64 = get_base64_image(BASE_DIR / "images" / "background.svg")
 apply_css(BASE_DIR / "style.css", bg_base64)
-img_b64 = get_base64_image(BASE_DIR / "images" / "envelope.svg")
-img_b64_1 = get_base64_image(BASE_DIR / "images" / "stars.svg")
 
-if st.button("Click here!", key="button"):
-    st.switch_page("pages/4_quizz.py")
+with st.container(key="friend_photos"):
+    st.image(BASE_DIR / "images" / "friend's_photos.svg")
+    with st.container(key="brthd_text"):
+        st.image(BASE_DIR / "images" / "happy_birthday_text.svg")
 
-st.html(
-    f"""
-    <div class="envelope">
-        <img src="data:image/svg+xml;base64,{img_b64}" alt="Envelope" />
-    </div>
-    <div class="stars">
-        <img src="data:image/svg+xml;base64,{img_b64_1}" alt="Stars" />
-    </div>
-    """
-)
-
+st.balloons()
 

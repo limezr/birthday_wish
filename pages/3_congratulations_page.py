@@ -22,7 +22,7 @@ apply_css(BASE_DIR / "style.css", bg_base64)
 time.sleep(0.5)
 
 with st.container(key="cake"):
-  st.image(BASE_DIR / "images" / "small_envelope.svg", width=450)
+  st.image(BASE_DIR / "images" / "small_envelope.svg", width=400)
 
 with st.container(key="frame"):
   st.image(BASE_DIR / "images" / "photo_frame.svg", width=700)
@@ -30,5 +30,6 @@ with st.container(key="frame"):
 with st.container(key="back"):
   st.image(BASE_DIR / "images" / "back.svg", width=700)
 
-  st.balloons()
+if st.button("Click here!",key ="cngr_button"):
+   st.switch_page("pages/4_quizz.py")
 
