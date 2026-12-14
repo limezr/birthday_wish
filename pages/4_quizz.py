@@ -106,6 +106,17 @@ elif st.session_state.submitted:
     progress_bar = st.progress(0)
     percentage = st.empty()
 
+    cat_b64 = get_base64_image(BASE_DIR / "images" / "load_img.jpg")  
+
+    st.markdown(
+        f"""
+        <div class="load-img-box">
+            <img src="data:image/png;base64,{cat_b64}" alt="Loading image">
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
     for i in range(101):
         progress_bar.progress(i)
         percentage.markdown(

@@ -228,6 +228,26 @@ html, body {
     margin-right: auto;
 }
 
+.load-img-box {
+    position: fixed !important;
+    top:40%;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 10 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    pointer-events: none;
+}
+
+.load-img-box img {
+    max-height: 57vh;
+    max-width: 100vw;
+    width: auto;
+    height: auto;
+    display: block;
+}
+
 .st-key-back [data-testid="stImage"] {
     position: fixed;
     top: 50%;
@@ -385,7 +405,7 @@ div[data-testid="stForm"] {
     top: auto !important;
     transform: translateX(-50%) !important;
 
-    width: 40% !important;
+    width: 30% !important;
     margin: 0 !important;
     padding: 0 !important;
 
@@ -416,7 +436,7 @@ div[data-testid="stForm"] {
 /* Відсотковий відлік */
 .loading-percent {
     position: fixed !important;
-    bottom: 110px !important;
+    bottom: 100px !important;
     top: auto !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
@@ -425,7 +445,7 @@ div[data-testid="stForm"] {
     paint-order: stroke fill;
     -webkit-text-stroke: 7px white;
     font-family: "Bernard MT Condensed", sans-serif;
-    font-size: 24px;
+    font-size: 30px;
     font-weight: bold;
     text-align: center;
     color: #383D3F;
@@ -475,7 +495,7 @@ div[data-testid="stForm"] {
 
 .st-key-brthd_text [data-testid="stImage"] {
     position: fixed;
-    top: 75%;
+    top: 78%;
     left: 50%;
     transform: translateX(-50%);
 
