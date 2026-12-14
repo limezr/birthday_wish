@@ -20,6 +20,32 @@ apply_css(BASE_DIR / "style.css", bg_base64)
 
 
 questions = {
+    "who knows the other better": [
+        "Я",
+        "Ти",
+        "Ми вже читаємо думки"
+    ],
+
+
+    "what is our favorite activity": [
+        "Ходити в мак",
+        "Обговорювати фф",
+        "Обговорювати одногрупників"
+    ],
+
+    "what will happen on our next trip": [
+        "Об'їмося",
+        "Заблукаємо",
+        "Усе разом"
+    ],
+
+    "who is always late": [
+        "Вікторія Сергіївна",
+        "Вікторія",
+        "Час - умовне поняття"
+    ],
+
+
     "love": [
         "сильно",
         "дуже сильно",
@@ -38,53 +64,12 @@ questions = {
         "??"
     ],
 
-    "best friend": [
-        "Я",
-        "Звісно, я",
-        "Навіть не сумнівайся"
-    ],
-
-    "how amazing am I": [
-        "Неймовірно",
-        "Просто вау",
-        "Немає слів"
-    ],
-
-    "will you always be my friend": [
-        "Так",
-        "Обіцяю",
-        "А є інші варіанти?"
-    ],
-
-    "who is the birthday queen": [
-        "Я",
-        "Ти",
-        "Ми обидві"
-    ],
-
-    "how much fun are we going to have": [
-        "Багато",
-        "Дуже багато",
-        "Більше, ніж дозволяє закон"
-    ],
-
-    "what do you deserve today": [
-        "Найкращий подарунок",
-        "Море обіймів",
-        "Усе на світі"
-    ],
-
-    "are you the best person ever": [
-        "Так",
-        "Безперечно",
-        "Це навіть не обговорюється"
-    ],
-
     "one more question": [
-        "Я готова!",
-        "ДАААА",
+        "😔",
+        "йди звідси",
         "ДЕ МІЙ ПОДАРУНОК?"
     ]
+
 }
 
 if "show_quizz" not in st.session_state:
@@ -138,36 +123,47 @@ else:
 
         with st.form("quizz_form"):
             col1, col2, col3, col4 = st.columns(4)
+
             with col1:
                 st.markdown("<div class='q-title'>Як сильно я тебе люблю?</div>", unsafe_allow_html=True)
-                love = st.radio("Як сильно я тебе люблю?", questions["love"], label_visibility="collapsed")
+                love = st.radio("love", questions["love"], label_visibility="collapsed")
+
                 st.divider()
+
                 st.markdown("<div class='q-title'>Найкращий подарунок для мене?</div>", unsafe_allow_html=True)
-                present = st.radio("Найкращий подарунок для мене?", questions["best present for me"], label_visibility="collapsed")
+                present = st.radio("present", questions["best present for me"], label_visibility="collapsed")
+
             with col2:
                 st.markdown("<div class='q-title'>Готова отримати подарунок?</div>", unsafe_allow_html=True)
-                ready = st.radio("Готова отримати подарунок?", questions["ready"], label_visibility="collapsed")
+                ready = st.radio("ready", questions["ready"], label_visibility="collapsed")
+
                 st.divider()
-                st.markdown("<div class='q-title'>Хто найкраща подруга у світі?</div>", unsafe_allow_html=True)
-                friend = st.radio("Хто найкраща подруга у світі?", questions["best friend"], label_visibility="collapsed")
+
+                st.markdown("<div class='q-title'>Ну що, де мій подарунок?</div>", unsafe_allow_html=True)
+                one_more = st.radio("one_more", questions["one more question"], label_visibility="collapsed")
 
             with col3:
-                st.markdown("<div class='q-title'>Наскільки я неймовірна?</div>", unsafe_allow_html=True)
-                amazing = st.radio("Наскільки я неймовірна?", questions["how amazing am I"], label_visibility="collapsed")
+                st.markdown("<div class='q-title'>Хто краще знає іншу?</div>", unsafe_allow_html=True)
+                knows_better = st.radio("knows_better", questions["who knows the other better"], label_visibility="collapsed")
+
                 st.divider()
-                st.markdown("<div class='q-title'>Ти завжди будеш моєю подругою?</div>", unsafe_allow_html=True)
-                always_friend = st.radio("Ти завжди будеш моєю подругою?", questions["will you always be my friend"], label_visibility="collapsed")
-                
+
+                st.markdown("<div class='q-title'>Що ми найбільше любимо робити разом?</div>", unsafe_allow_html=True)
+                activity = st.radio("activity", questions["what is our favorite activity"], label_visibility="collapsed")
+
             with col4:
-                st.markdown("<div class='q-title'>Хто є королевою дня народження?</div>", unsafe_allow_html=True)
-                birthday_queen = st.radio("Хто є королевою дня народження?", questions["who is the birthday queen"], label_visibility="collapsed")
+                st.markdown("<div class='q-title'>Що станеться під час нашої наступної подорожі?</div>", unsafe_allow_html=True)
+                trip = st.radio("trip", questions["what will happen on our next trip"], label_visibility="collapsed")
+
                 st.divider()
-                st.markdown("<div class='q-title'>Наскільки весело ми зможемо провести час?</div>", unsafe_allow_html=True)
-                fun = st.radio("Наскільки весело ми зможемо провести час?", questions["how much fun are we going to have"], label_visibility="collapsed")
-            
+
+                st.markdown("<div class='q-title'>Хто постійно запізнюється?</div>", unsafe_allow_html=True)
+                late = st.radio("late", questions["who is always late"], label_visibility="collapsed")
+
+            # Кнопка всередині форми
             submitted = st.form_submit_button("Submit", key="submit_button")
 
-            if submitted:
-                st.session_state.submitted = True
-                quiz_placeholder.empty()  # Миттєво прибираємо форму і кота
-                st.rerun()
+    if submitted:
+        st.session_state.submitted = True
+        quiz_placeholder.empty()
+        st.rerun()

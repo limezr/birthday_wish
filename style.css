@@ -359,9 +359,9 @@ html, body {
 .st-key-submit_button button {
     display: flex;
     justify-content: center;
+    margin: 0 auto;
     width: 120px;       
     height: 50px;
-    
     border-radius: 15px;
     background: #D0E5F9;
     box-sizing: border-box;
@@ -383,6 +383,18 @@ html, body {
     text-align: center; 
 }
 
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        translate: 0 -60px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
 
 div[data-testid="stForm"] {
     position: fixed;
@@ -398,6 +410,9 @@ div[data-testid="stForm"] {
     border-radius: 18px;
     padding: 20px 28px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+    animation: slideDown 0.7s ease-out both;
+    animation-delay: 0.25s;
 }
 
 .st-key-quizz_cat [data-testid="stImage"] {
@@ -407,6 +422,9 @@ div[data-testid="stForm"] {
     transform: translate(-50%, -50%);
     width: auto;
     z-index: 2;
+
+    animation: slideDown 0.7s ease-out both;
+    animation-delay: 0.25s;
 }
 
 /* Зображення */
@@ -553,3 +571,4 @@ div[data-testid="stForm"] {
     will-change: clip-path, opacity;
     animation: revealTopToBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
