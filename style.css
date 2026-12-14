@@ -248,6 +248,21 @@ html, body {
     display: block;
 }
 
+@keyframes revealTopToBottom {
+    0% {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0); /* сховано знизу, відкривається зверху */
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0); /* повністю відкрите фото */
+    }
+}
+
+/* --- БЛОК .st-key-back --- */
 .st-key-back [data-testid="stImage"] {
     position: fixed;
     top: 50%;
@@ -261,11 +276,13 @@ html, body {
     display: block;
     margin-left: auto;
     margin-right: auto;
+    will-change: clip-path, opacity;
+    animation: revealTopToBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-
+/* --- БЛОК .st-key-frame --- */
 .st-key-frame [data-testid="stImage"] {
-    position: fixed; 
+    position: fixed;
     top: 55%;
     right: -40px;
     left: auto;
@@ -278,6 +295,8 @@ html, body {
 .st-key-frame [data-testid="stImage"] img {
     display: block;
     margin: 0 !important;
+    will-change: clip-path, opacity;
+    animation: revealTopToBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 
@@ -467,11 +486,25 @@ div[data-testid="stForm"] {
 }
 
 
+@keyframes revealTopToBottom {
+    0% {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0); /* сховано знизу, відкривається зверху */
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0); /* повністю відкрите фото */
+    }
+}
+
 .st-key-friend_photos [data-testid="stImage"] {
     position: fixed;
     top: 0;
     left: 95px;
-    width: 100vw;
+    width: calc(100vw - 95px);
     height: 100vh;
     z-index: 2;
     pointer-events: none;
@@ -485,12 +518,14 @@ div[data-testid="stForm"] {
 }
 
 .st-key-friend_photos [data-testid="stImage"] img {
-    width: 100vw;
-    height: 100vh;
-
+    width: 100%;
+    height: 100%;
     max-width: none;
     max-height: none;
     object-fit: contain;
+
+    will-change: clip-path, opacity;
+    animation: revealTopToBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .st-key-brthd_text [data-testid="stImage"] {
@@ -514,5 +549,7 @@ div[data-testid="stForm"] {
     max-width: none;
     max-height: none;
     object-fit: contain;
-}
 
+    will-change: clip-path, opacity;
+    animation: revealTopToBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

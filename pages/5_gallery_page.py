@@ -18,9 +18,9 @@ bg_base64 = get_base64_image(BASE_DIR / "images" / "background.svg")
 apply_css(BASE_DIR / "style.css", bg_base64)
 
 with st.container(key="friend_photos"):
-    st.image(BASE_DIR / "images" / "friend's_photos.svg")
+    st.image(BASE_DIR / "images" / "friend's_photos.png")
     with st.container(key="brthd_text"):
-        st.image(BASE_DIR / "images" / "happy_birthday_text.svg")
+        st.image(BASE_DIR / "images" / "happy_birthday_text.png")
 
 st.balloons()
 
