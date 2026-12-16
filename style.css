@@ -1,4 +1,4 @@
-/* Прибираємо стандартні відступи */
+
 html, body {
     margin: 0;
     padding: 0;
@@ -6,7 +6,7 @@ html, body {
     min-height: 100%;
 }
 
-/* Основний фон */
+
 .stApp {
     background-image: url("data:image/svg+xml;base64,{{BG_B64}}");
     background-size: cover;
@@ -16,14 +16,14 @@ html, body {
     min-height: 100vh;
 }
 
-/* Прибираємо білий фон контейнерів */
+
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],
 [data-testid="stHeader"] {
     background: transparent !important;
 }
 
-/* Прибираємо обмеження ширини */
+
 [data-testid="stMainBlockContainer"] {
     max-width: 100% !important;
     width: 100% !important;
@@ -31,7 +31,7 @@ html, body {
     padding-right: 30px;
 }
 
-/* ПЛАВНИЙ ПЕРЕХІД МІЖ СТОРІНКАМИ */
+
 @keyframes pageEnter {
     from {
         opacity: 0;
@@ -49,36 +49,32 @@ html, body {
 }
 
 
-/*СТИЛІ ДЛЯ WISHES.PY*/
-
-/**/
-
 .message {
-    position: fixed; /* Фіксує елемент відносно вікна браузера */
-    top: 47%; /* Відступ від верхнього краю viewport — 47% його висоти */
-    left: 50%; /* Розміщує ліву межу елемента посередині viewport */
-    transform: translate(-50%, -50%) rotate(3deg); /* Зміщує елемент ліворуч і вгору на половину його власних розмірів */
+    position: fixed; 
+    top: 47%; 
+    left: 50%; 
+    transform: translate(-50%, -50%) rotate(3deg);
 
-    display: flex; /* Вмикає модель компонування Flexbox */
-    flex-direction: column; /* Розташовує дочірні елементи вертикально */
-    align-items: center; /* Вирівнює дочірні елементи по центру горизонтально */
-    gap: 5px; /* Встановлює відстань 5px між дочірніми елементами */
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 5px; 
     transform-origin: center;
 }
 
 
 
 .message_1, .message_2 {
-    margin: 0; /* Прибирає стандартні зовнішні відступи елементів */
-    line-height: 1; /* Встановлює висоту рядка, рівну 100% розміру шрифту */
-    color: #383D3F; /* Встановлює темно-сірий колір тексту */
-    paint-order: stroke fill; /* Визначає порядок малювання: спочатку обведення, потім заливка тексту */
-    -webkit-text-stroke: 11px white; /* Додає біле обведення тексту товщиною 11px */
-    font-family: "Bernard MT Condensed", sans-serif; /* Встановлює основний шрифт і резервний шрифт без зарубок */
-    font-size: clamp(45px, 7vw, 150px); /* Адаптивний розмір шрифту: мінімум 45px, бажаний розмір 7vw, максимум 100px */
-    font-weight: 400; /* Встановлює звичайну товщину шрифту */
-    white-space: nowrap; /* Забороняє переносити текст на новий рядок */
-    text-transform: uppercase; /* Перетворює всі літери тексту на великі */
+    margin: 0; 
+    line-height: 1; 
+    color: #383D3F; 
+    paint-order: stroke fill; 
+    -webkit-text-stroke: 11px white; 
+    font-family: "Bernard MT Condensed", sans-serif; 
+    font-size: clamp(45px, 7vw, 150px); 
+    font-weight: 400; 
+    white-space: nowrap; 
+    text-transform: uppercase; 
 }
 
 
@@ -104,7 +100,7 @@ html, body {
     box-sizing: border-box;
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
     border: 8px solid rgba(56, 61, 63, 0.698);
-    animation: button-rotate 0.4s ease-in-out infinite alternate; /* Використовуємо анімацію при наведенні */
+    animation: button-rotate 0.4s ease-in-out infinite alternate; 
 }
 
 
@@ -123,8 +119,8 @@ html, body {
 }
 
 .st-key-button button:hover {
-    background: #B0D4F9; /* Змінюємо колір фону при наведенні */
-    animation: button-hover 0.3s forwards; /* Використовуємо анімацію при наведенні */
+    background: #B0D4F9; 
+    animation: button-hover 0.3s forwards; 
 }
 
 @keyframes button-hover {
@@ -132,77 +128,76 @@ html, body {
         transform: translate(-50%, 180px) scale(1);
     }
     to {
-        transform: translate(-50%, 180px) scale(1.20); /* Збільшуємо кнопку на 20% при наведенні */
+        transform: translate(-50%, 180px) scale(1.20); 
     }
 }
 
 
 @keyframes button-rotate {
     0% {
-        transform: translate(-50%, 180px) rotate(-3deg); /* Поворот на -45 градусів при наведенні */
+        transform: translate(-50%, 180px) rotate(-3deg); 
     }
     100% {
-        transform: translate(-50%, 180px) rotate(3deg); /* Поворот на 45 градусів при наведенні */
+        transform: translate(-50%, 180px) rotate(3deg);
     }
 }
 
 
 .envelope {
     position: fixed;
-    top: -50px;          /* Відступ від верхнього краю екрана */
+    top: -50px;          
     left: 0;        
     width: 100%;
-    height: 100vh;       /* Розтягує контейнер на всю висоту екрана */
+    height: 100vh;       
     display: flex;
-    justify-content: center;    /* Центрує по горизонталі */
+    justify-content: center;    
     z-index: 999;
-    pointer-events: none;    /* Щоб можна було клікати по елементах Streamlit навколо */
-    animation: envelope-hover 1s forwards infinite alternate; /* Використовуємо анімацію при наведенні */
+    pointer-events: none;    
+    animation: envelope-hover 1s forwards infinite alternate; 
 }
 
 
 
 @keyframes envelope-hover {
     from {
-        transform: scale(1); /* Поворот на -45 градусів при наведенні */
+        transform: scale(1); 
     }
     to {
-        transform: scale(1.1); /* Збільшуємо кнопку на 20% при наведенні */
+        transform: scale(1.1); 
     }
 }
 
 .envelope img {
     width: 650px;
-    max-width: 90vw;     /* Щоб на менших екранах залишалися невеликі відступи з боків */
-    height: auto;
-    display: block;
-    pointer-events: auto; /* Повертає клікабельність самій картинці (якщо вона є кнопкою/посиланням) */
-
-}
-
-
-.stars {
-    position: fixed;
-    top: -50px;          /* Відступ від верхнього краю екрана */
-    left: 0;        
-    width: 100%;
-    height: 100vh;       /* Розтягує контейнер на всю висоту екрана */
-    display: flex;
-    justify-content: center;    /* Центрує по горизонталі */
-    z-index: 1000;
-    pointer-events: none;    /* Щоб можна було клікати по елементах Streamlit навколо */
-}
-
-
-.stars img {
-    width: 1000px;
-    max-width: 90vw;     /* Щоб на менших екранах залишалися невеликі відступи з боків */
+    max-width: 90vw;     
     height: auto;
     display: block;
     pointer-events: auto; 
 }
 
-/* СТИЛЬ ДЛЯ CONGRATULATIONS_PAGE.PY */
+
+.stars {
+    position: fixed;
+    top: -50px;          
+    left: 0;        
+    width: 100%;
+    height: 100vh;       
+    display: flex;
+    justify-content: center;    
+    z-index: 1000;
+    pointer-events: none;    
+}
+
+
+.stars img {
+    width: 1000px;
+    max-width: 90vw;     
+    height: auto;
+    display: block;
+    pointer-events: auto; 
+}
+
+
 .st-key-cake [data-testid="stImage"] {
     position: fixed;
     top: 45%;
@@ -211,7 +206,7 @@ html, body {
     z-index: 6; 
 } 
 
-/* Центруємо саме зображення */
+
 .st-key-cat [data-testid="stImage"] {
     position: fixed;
     top: 40%;
@@ -221,7 +216,7 @@ html, body {
     z-index: 2;
 }
 
-/* Зображення */
+
 .st-key-cat [data-testid="stImage"] img {
     display: block;
     margin-left: auto;
@@ -251,18 +246,18 @@ html, body {
 @keyframes revealTopToBottom {
     0% {
         opacity: 0;
-        clip-path: inset(0 0 100% 0); /* сховано знизу, відкривається зверху */
+        clip-path: inset(0 0 100% 0); 
     }
     15% {
         opacity: 1;
     }
     100% {
         opacity: 1;
-        clip-path: inset(0 0 0 0); /* повністю відкрите фото */
+        clip-path: inset(0 0 0 0); 
     }
 }
 
-/* --- БЛОК .st-key-back --- */
+
 .st-key-back [data-testid="stImage"] {
     position: fixed;
     top: 50%;
@@ -280,7 +275,7 @@ html, body {
     animation: revealTopToBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* --- БЛОК .st-key-frame --- */
+
 .st-key-frame [data-testid="stImage"] {
     position: fixed;
     top: 55%;
@@ -317,8 +312,8 @@ html, body {
 }
 
 .st-key-cngr_button button:hover {
-    background: #B0D4F9; /* Змінюємо колір фону при наведенні */
-    animation: cngr_button-hover 0.3s forwards; /* Використовуємо анімацію при наведенні */
+    background: #B0D4F9; 
+    animation: cngr_button-hover 0.3s forwards; 
 }
 
 @keyframes cngr_butt {
@@ -427,14 +422,14 @@ div[data-testid="stForm"] {
     animation-delay: 0.25s;
 }
 
-/* Зображення */
+
 .st-key-quizz_cat [data-testid="stImage"] img {
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
 
-/* Контейнер progress bar */
+
 [data-testid="stProgress"] {
     position: fixed !important;
     bottom: 150px !important;
@@ -449,7 +444,7 @@ div[data-testid="stForm"] {
     z-index: 9999 !important;
 }
 
-/* Уся лінія */
+
 [data-testid="stProgress"] [role="progressbar"] {
     height: 50px;
     background-color: #E9F4FF;
@@ -460,7 +455,7 @@ div[data-testid="stForm"] {
     border: 8px solid rgba(56, 61, 63, 0.698);
 }
 
-/* Заповнена частина */
+
 [data-testid="stProgress"] [role="progressbar"] > div {
     height: 100%;
     border-radius: 20px;
@@ -470,7 +465,7 @@ div[data-testid="stForm"] {
     background-color: #7795CA;
 }
 
-/* Відсотковий відлік */
+
 .loading-percent {
     position: fixed !important;
     bottom: 100px !important;
@@ -493,7 +488,7 @@ div[data-testid="stForm"] {
 
 
 .q-title {
-    min-height: 44px; /* Підлаштуйте під 2 рядки тексту */
+    min-height: 44px; 
     display: flex;
     align-items: flex-end;
     font-size: 14px;
@@ -507,14 +502,14 @@ div[data-testid="stForm"] {
 @keyframes revealTopToBottom {
     0% {
         opacity: 0;
-        clip-path: inset(0 0 100% 0); /* сховано знизу, відкривається зверху */
+        clip-path: inset(0 0 100% 0); 
     }
     15% {
         opacity: 1;
     }
     100% {
         opacity: 1;
-        clip-path: inset(0 0 0 0); /* повністю відкрите фото */
+        clip-path: inset(0 0 0 0); 
     }
 }
 
